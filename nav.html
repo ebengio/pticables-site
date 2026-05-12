@@ -1,0 +1,42 @@
+<nav class="nav" aria-label="Primary">
+<div class="nav-inner">
+<a href="/" class="nav-logo" aria-label="PTI Cables home">
+<img src="https://cdn.prod.website-files.com/69ff75695afc7f68cae1d02e/69ffaf85cef41701b4f9bc70_pti_logo_white.png" alt="PTI Cables" />
+</a>
+<button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="nav-links">
+<a href="/products"><span data-en>Products</span><span data-fr>Produits</span></a>
+<a href="/about"><span data-en>Company</span><span data-fr>Entreprise</span></a>
+<a href="/careers"><span data-en>Careers</span><span data-fr>Carrières</span></a>
+<a href="/certifications"><span data-en>Certifications</span><span data-fr>Certifications</span></a>
+<a href="/contact"><span data-en>Contact</span><span data-fr>Contact</span></a>
+<div class="lang-toggle" role="group" aria-label="Language">
+<button data-lang="en" class="active" aria-pressed="true">EN</button>
+<button data-lang="fr" aria-pressed="false">FR</button>
+</div>
+<a class="nav-cta" href="/contact">
+<span data-en>Request a quote</span><span data-fr>Demander un devis</span>
+</a>
+</div>
+</div>
+</nav>
+
+<script>
+// Activate after nav is loaded into DOM
+(function(){
+  // Scroll intercept for homepage
+  ['products','certifications','contact'].forEach(function(id){
+    var a=document.querySelector('a[href="/'+id+'"]');
+    if(a)a.addEventListener('click',function(e){
+      var s=document.getElementById(id);
+      if(s){e.preventDefault();s.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+  // Mobile hamburger
+  var h=document.querySelector('.nav-hamburger'),m=document.querySelector('.nav-mobile');
+  if(h&&m){
+    h.addEventListener('click',function(){h.classList.toggle('open');m.classList.toggle('open');document.body.style.overflow=m.classList.contains('open')?'hidden':'';});
+    m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');m.classList.remove('open');document.body.style.overflow='';});});
+  }
+})();
+</script>
